@@ -2,6 +2,11 @@ import java.util.Scanner;
 
 public class Main {
 
+    // Representacao usada pelos algoritmos apos exibir lista e matriz.
+    // Troque para MATRIZ se quiser que os algoritmos usem a matriz.
+    private static final Grafo.Representacao REPRESENTACAO_PADRAO =
+            Grafo.Representacao.LISTA;
+
     public static void main(String[] args) {
 
         Scanner scanner = new Scanner(System.in);
@@ -61,24 +66,45 @@ public class Main {
         scanner.close();
     }
 
-    // ---------- Helpers ----------
+    // ========================================================
+    //  HELPERS
+    // ========================================================
 
+    /**
+     * Carrega o grafo, imprime lista E matriz de adjacencia no terminal,
+     * e devolve a instancia na representacao padrao para o algoritmo rodar.
+     */
     private static Grafo carregarGrafo(Scanner scanner, boolean dirigido) throws Exception {
         System.out.print("Arquivo .gr: ");
         String arquivo = scanner.nextLine().trim();
 
-        System.out.print("Representacao (1-LISTA / 2-MATRIZ): ");
-        int tipo = Integer.parseInt(scanner.nextLine().trim());
+        Grafo lista = dirigido
+                ? GrafoLoader.carregarDigrafo(arquivo, Grafo.Representacao.LISTA)
+                : GrafoLoader.carregar(arquivo, Grafo.Representacao.LISTA);
 
-        Grafo.Representacao representacao =
-                tipo == 1 ? Grafo.Representacao.LISTA : Grafo.Representacao.MATRIZ;
+        Grafo matriz = dirigido
+                ? GrafoLoader.carregarDigrafo(arquivo, Grafo.Representacao.MATRIZ)
+                : GrafoLoader.carregar(arquivo, Grafo.Representacao.MATRIZ);
 
-        return dirigido
-                ? GrafoLoader.carregarDigrafo(arquivo, representacao)
-                : GrafoLoader.carregar(arquivo, representacao);
+        System.out.println();
+        System.out.println("==================================================");
+        System.out.println("            LISTA DE ADJACENCIA");
+        System.out.println("==================================================");
+        lista.imprimir();
+
+        System.out.println();
+        System.out.println("==================================================");
+        System.out.println("            MATRIZ DE ADJACENCIA");
+        System.out.println("==================================================");
+        matriz.imprimir();
+        System.out.println();
+
+        return REPRESENTACAO_PADRAO == Grafo.Representacao.LISTA ? lista : matriz;
     }
 
-    // ---------- Caminho minimo ----------
+    // ========================================================
+    //  CAMINHO MINIMO
+    // ========================================================
 
     private static void testarCaminhoMinimo(String algoritmo, Scanner scanner) throws Exception {
         Grafo grafo = carregarGrafo(scanner, true);
@@ -97,7 +123,9 @@ public class Main {
         }
     }
 
-    // ---------- Buscas ----------
+    // ========================================================
+    //  BUSCAS
+    // ========================================================
 
     private static void testarBusca(String tipo, Scanner scanner) throws Exception {
         Grafo grafo = carregarGrafo(scanner, tipo.equals("Topologica"));
@@ -117,7 +145,9 @@ public class Main {
         OrdenacaoTopologica.executar(grafo);
     }
 
-    // ---------- MST ----------
+    // ========================================================
+    //  MST
+    // ========================================================
 
     private static void testarMST(String algoritmo, Scanner scanner) throws Exception {
         Grafo grafo = carregarGrafo(scanner, false);
@@ -131,7 +161,9 @@ public class Main {
         r.imprimir();
     }
 
-    // ---------- Floyd / Ford-Fulkerson ----------
+    // ========================================================
+    //  FLOYD / FORD-FULKERSON
+    // ========================================================
 
     private static void testarFloyd(Scanner scanner) throws Exception {
         Grafo grafo = carregarGrafo(scanner, true);
@@ -157,7 +189,9 @@ public class Main {
         System.out.println("Fluxo maximo: " + resultado.getFluxoMaximo());
     }
 
-    // ---------- Experimentos ----------
+    // ========================================================
+    //  EXPERIMENTOS
+    // ========================================================
 
     private static void executarExperimentoCaminho(String algoritmo, Scanner scanner) throws Exception {
         System.out.print("Arquivo .gr: ");
@@ -166,16 +200,11 @@ public class Main {
         System.out.print("Vertice de origem (comecando em 0): ");
         int origem = Integer.parseInt(scanner.nextLine().trim());
 
-        System.out.println("1 - Lista de adjacencia");
-        System.out.println("2 - Matriz de adjacencia");
-        System.out.print("Escolha: ");
-        int tipo = Integer.parseInt(scanner.nextLine().trim());
-
-        Grafo.Representacao representacao =
-                tipo == 1 ? Grafo.Representacao.LISTA : Grafo.Representacao.MATRIZ;
+        // Mostra lista e matriz antes de rodar o experimento
+        imprimirListaEMatriz(arquivo, true);
 
         Experimento.executarConfiguracao(
-                arquivo, representacao, algoritmo, origem,
+                arquivo, REPRESENTACAO_PADRAO, algoritmo, origem,
                 "resultados/resultados.csv"
         );
     }
@@ -184,21 +213,45 @@ public class Main {
         System.out.print("Arquivo .gr: ");
         String arquivo = scanner.nextLine().trim();
 
-        System.out.println("1 - Lista de adjacencia");
-        System.out.println("2 - Matriz de adjacencia");
-        System.out.print("Escolha: ");
-        int tipo = Integer.parseInt(scanner.nextLine().trim());
-
-        Grafo.Representacao representacao =
-                tipo == 1 ? Grafo.Representacao.LISTA : Grafo.Representacao.MATRIZ;
+        // Mostra lista e matriz antes de rodar o experimento
+        imprimirListaEMatriz(arquivo, false);
 
         Experimento.executarConfiguracaoMST(
-                arquivo, representacao, algoritmo,
+                arquivo, REPRESENTACAO_PADRAO, algoritmo,
                 "resultados/resultados.csv"
         );
     }
 
-    // ---------- Graficos ----------
+    // ========================================================
+    //  IMPRESSAO AUXILIAR (lista + matriz)
+    // ========================================================
+
+    private static void imprimirListaEMatriz(String arquivo, boolean dirigido) throws Exception {
+        Grafo lista = dirigido
+                ? GrafoLoader.carregarDigrafo(arquivo, Grafo.Representacao.LISTA)
+                : GrafoLoader.carregar(arquivo, Grafo.Representacao.LISTA);
+
+        Grafo matriz = dirigido
+                ? GrafoLoader.carregarDigrafo(arquivo, Grafo.Representacao.MATRIZ)
+                : GrafoLoader.carregar(arquivo, Grafo.Representacao.MATRIZ);
+
+        System.out.println();
+        System.out.println("==================================================");
+        System.out.println("            LISTA DE ADJACENCIA");
+        System.out.println("==================================================");
+        lista.imprimir();
+
+        System.out.println();
+        System.out.println("==================================================");
+        System.out.println("            MATRIZ DE ADJACENCIA");
+        System.out.println("==================================================");
+        matriz.imprimir();
+        System.out.println();
+    }
+
+    // ========================================================
+    //  GRAFICOS
+    // ========================================================
 
     private static String[] perguntarCsvSaida(Scanner scanner) {
         System.out.print("CSV de entrada (enter = resultados/resultados.csv): ");
