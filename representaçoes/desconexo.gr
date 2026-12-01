@@ -1,4 +1,0 @@
-c grafo desconexo - provoca erro na AGM
-p edge 4 2
-e 1 2 1
-e 3 4 1
