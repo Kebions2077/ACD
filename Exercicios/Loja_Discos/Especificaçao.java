@@ -1,4 +1,4 @@
-public enum Especificaçao{
+public enum Especificaçao {
     DUPLO,
     COMPACTO,
     REMASTERIZADO

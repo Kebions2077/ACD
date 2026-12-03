@@ -1,34 +1,41 @@
-public class Conta{
-    private int numero_conta;
+public class Conta {
+    private int numeroConta;
     private String titular;
-    private float saldo=0;
+    private double saldo;
 
-    public Conta(int numero_conta,String titular){
-        this.numero_conta=numero_conta;
-        this.titular=titular;
-        this.saldo=0;
+    public Conta(int numeroConta, String titular) {
+        this.numeroConta = numeroConta;
+        this.titular = titular;
+        this.saldo = 0;
     }
-    public int getNumero_conta(){return numero_conta;}
-    public String getTitular(){return titular;}
-    public float getSaldo(){return saldo;}
-    public void setNumero_conta(int numero_conta){this.numero_conta=numero_conta;}
-    public void setTitular(String titular){this.titular=titular;}
-    public void setSaldo(float saldo){this.saldo=saldo;}
 
-    public void depositar(int valor_deposito){
-        saldo=saldo+valor_deposito;
+    public int getNumeroConta() { return numeroConta; }
+    public String getTitular() { return titular; }
+    public double getSaldo() { return saldo; }
+
+    public void setNumeroConta(int numeroConta) { this.numeroConta = numeroConta; }
+    public void setTitular(String titular) { this.titular = titular; }
+
+    public void depositar(double valor) {
+        if (valor <= 0) {
+            System.out.println("Valor de depósito inválido");
+            return;
+        }
+        saldo += valor;
     }
-    public void sacar(int valor_saque){
-        if( valor_saque>saldo){
+
+    public void sacar(double valor) {
+        if (valor <= 0) {
+            System.out.println("Valor de saque inválido");
+        } else if (valor > saldo) {
             System.out.println("Saldo insuficiente");
-        }
-        else{
-            saldo= saldo-valor_saque;
+        } else {
+            saldo -= valor;
         }
     }
+
     @Override
-    public void toString(){
-        return "Titular:"+titular+
-                "Saldo:R$"+saldo;
+    public String toString() {
+        return "Titular: " + titular + " | Saldo: R$ " + saldo;
     }
 }

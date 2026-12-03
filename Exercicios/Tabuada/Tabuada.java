@@ -1,4 +1,4 @@
-public class tabuada{
+public class Tabuada{
 
     void calcular(int n){
         System.out.println("==========================");

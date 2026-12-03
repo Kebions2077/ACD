@@ -1,4 +1,4 @@
-public enum Pagamento{
+public enum Pagamento {
     DINHEIRO,
     CHEQUE,
     CARTAO,

@@ -1,9 +1,31 @@
-Aqui está o código **sem comentários**:
-
-        ```java
 import java.util.Scanner;
 
 public class Main {
+
+    static Especificaçao lerEspecificacao(Scanner scan, String prompt) {
+        while (true) {
+            System.out.print(prompt);
+            String entrada = scan.nextLine().trim().toUpperCase();
+            try {
+                return Especificaçao.valueOf(entrada);
+            } catch (IllegalArgumentException e) {
+                System.out.println("Valor inválido! Digite DUPLO, COMPACTO ou REMASTERIZADO.");
+            }
+        }
+    }
+
+    static Mixagem lerMixagem(Scanner scan) {
+        while (true) {
+            System.out.print("Mixagem (DDD, ADD, AAC): ");
+            String entrada = scan.nextLine().trim().toUpperCase();
+            try {
+                return Mixagem.valueOf(entrada);
+            } catch (IllegalArgumentException e) {
+                System.out.println("Valor inválido! Digite DDD, ADD ou AAC.");
+            }
+        }
+    }
+
     public static void main(String[] args) {
         Scanner scan = new Scanner(System.in);
         Cd cd = null;
@@ -50,12 +72,11 @@ public class Main {
                     float duracao = scan.nextFloat();
                     scan.nextLine();
 
-                    System.out.print("Mixagem (DDD, ADD, AAC): ");
-                    String mixagemStr = scan.nextLine().toUpperCase();
-                    Mixagem mixagem = Mixagem.valueOf(mixagemStr);
+                    Especificaçao especCd = lerEspecificacao(scan, "Especificação (DUPLO, COMPACTO, REMASTERIZADO): ");
+                    Mixagem mixagem = lerMixagem(scan);
 
                     cd = new Cd(nome, artista, genero, id, ano, quantidade,
-                            preco, duracao, mixagem);
+                            preco, duracao, especCd, mixagem);
 
                     System.out.println("CD cadastrado com sucesso!!\n");
                     break;
@@ -92,13 +113,11 @@ public class Main {
                     float duracaov = scan.nextFloat();
                     scan.nextLine();
 
-                    System.out.print("Especificação (DUPLO, COMPACTO, REMASTERIZADO): ");
-                    String especStr = scan.nextLine().toUpperCase();
-                    Especificacao espec = Especificacao.valueOf(especStr);
+                    Especificaçao especV = lerEspecificacao(scan, "Especificação (DUPLO, COMPACTO, REMASTERIZADO): ");
 
                     vinyl = new Vinyl(nomev, artistav, generov, tamv,
                             idv, anov, quantidadev, RPMv,
-                            precov, duracaov, espec);
+                            precov, duracaov, especV);
 
                     System.out.println("Vinyl cadastrado com sucesso!!\n");
                     break;
@@ -114,8 +133,9 @@ public class Main {
                         System.out.println("ID: " + cd.getId());
                         System.out.println("Ano: " + cd.getAno());
                         System.out.println("Quantidade: " + cd.getQuantidade());
-                        System.out.println("Preço: R$" + String.format("%.2f", cd.getPreco()));
-                        System.out.println("Duração: " + cd.getDuracao() + " min");
+                        System.out.println("Preço: R$" + String.format("%.2f", cd.getPreço()));
+                        System.out.println("Duração: " + cd.getDuraçao() + " min");
+                        System.out.println("Especificação: " + cd.getEspecificaçao());
                         System.out.println("Mixagem: " + cd.getMixagem());
                     } else {
                         System.out.println("\nNenhum CD cadastrado!");
@@ -129,10 +149,11 @@ public class Main {
                         System.out.println("ID: " + vinyl.getId());
                         System.out.println("Ano: " + vinyl.getAno());
                         System.out.println("Quantidade: " + vinyl.getQuantidade());
-                        System.out.println("Preço: R$" + String.format("%.2f", vinyl.getPreco()));
-                        System.out.println("Duração: " + vinyl.getDuracao() + " min");
-                        System.out.println("Tamanho: " + vinyl.getTamanho() + "\"");
-                        System.out.println("RPM: " + vinyl.getRpm() + " RPM");
+                        System.out.println("Preço: R$" + String.format("%.2f", vinyl.getPreço()));
+                        System.out.println("Duração: " + vinyl.getDuraçao() + " min");
+                        System.out.println("Tamanho: " + vinyl.getTam() + "\"");
+                        System.out.println("RPM: " + vinyl.getRPM());
+                        System.out.println("Especificação: " + vinyl.getEspecificaçao());
                     } else {
                         System.out.println("\nNenhum Vinyl cadastrado!");
                     }
@@ -150,5 +171,3 @@ public class Main {
         scan.close();
     }
 }
-
-

@@ -1,22 +1,21 @@
 package teste.fatura;
 
 import java.util.Scanner;
-import java.util.ArrayList;
 
 public class Main {
     public static void main(String[] args) {
         int op = 0;
+        Scanner scan = new Scanner(System.in);
         Cliente c1 = new Cliente();
         Fatura fa1 = new Fatura();
-        Scanner scan = new Scanner(System.in);
-        ArrayList<Item> itens = new ArrayList<>();
 
-        c1.cadastro();
+        c1.cadastro(scan);
+        fa1.setNomeCliente(c1.getNome());
 
         while (op != 4) {
             System.out.println("---------------------------------------");
             System.out.println("1-Adicionar Item");
-            System.out.println("2-Vizualizar Fatura");
+            System.out.println("2-Visualizar Fatura");
             System.out.println("3-Pagar Fatura");
             System.out.println("4-Sair");
             System.out.println("---------------------------------------");
@@ -25,12 +24,11 @@ public class Main {
             op = scan.nextInt();
             scan.nextLine();
 
-            switch(op){
+            switch (op) {
                 case 1:
                     System.out.println("----------Adicionar Item------------");
                     Item novoItem = new Item();
-                    novoItem.adicionar();
-                    itens.add(novoItem);
+                    novoItem.adicionar(scan);
                     fa1.adicionarItem(novoItem);
                     break;
 
@@ -41,7 +39,8 @@ public class Main {
                 case 3:
                     System.out.println("Digite o valor do pagamento:");
                     float pagamento = scan.nextFloat();
-                    fa1.pagar_fatura(pagamento);
+                    scan.nextLine();
+                    fa1.pagarFatura(pagamento);
                     break;
 
                 case 4:

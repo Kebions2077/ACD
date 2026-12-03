@@ -1,17 +1,18 @@
-public class Horista extends Empregado{
-    private double salarioAnual;
+public class Horista extends Empregado {
+    private double salarioHora;
 
-    public Horista(String nome,double salarioAnual){
-        this.salarioAnual=salarioAnual;
+    public Horista(String nome, double salarioHora) {
         setNome(nome);
+        this.salarioHora = salarioHora;
     }
+
     @Override
-public double pagamentoSemanal(double horasTrabalhadas){
-if(horasTrabalhadas<40){
-    return horasTrabalhadas * salarioAnual;
-}
-else{
-    return (40 * salarioAnual) + (horasTrabalhadas-40)* salarioAnual*1.5;
-}
+    public double pagamentoSemanal(double horasTrabalhadas) {
+        if (horasTrabalhadas <= 40) {
+            return horasTrabalhadas * salarioHora;
+        } else {
+            double horasExtras = horasTrabalhadas - 40;
+            return (40 * salarioHora) + (horasExtras * salarioHora * 1.5);
+        }
     }
 }

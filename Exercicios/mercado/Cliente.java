@@ -1,14 +1,17 @@
-public class Cliente{
-    private String nome,CPF;
+public class Cliente {
+    private final String nome;
+    private final String CPF;
 
-    public Cliente(String nome,String CPF){
-    this.nome=nome;
-    this.CPF= CPF;}
+    public Cliente(String nome, String CPF) {
+        this.nome = nome;
+        this.CPF = CPF;
+    }
 
-    public String getNome(){
+    public String getNome() {
         return nome;
     }
-    public String getCPF(){
+
+    public String getCPF() {
         return CPF;
     }
 }
