@@ -6,7 +6,7 @@ import java.nio.file.Path;
 import java.util.List;
 import java.util.Scanner;
 
-/** Aplicação de terminal para verificar palavras usando uma Trie. */
+
 public class Main {
 
     private static final int SUGGESTION_LIMIT = 10;
